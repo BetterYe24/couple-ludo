@@ -1223,6 +1223,35 @@
     ]
   };
 
+  const PHOTO_TASKS = {
+    hot: [
+      "从额头开始，依次亲吻对方愿意被亲吻的部位，持续 30 秒。",
+      "双方同意后，亲吻对方的脖颈与锁骨 30 秒。",
+      "让对方指定一个愿意被亲吻或轻抚的位置，互动 20 秒。",
+      "双方同意后，用干净的按摩器为对方做舒缓按摩 30 秒；任何一方不适就立即停止。",
+      "用温水轻轻擦拭对方愿意被触碰的部位，再用毛巾擦干。",
+      "互相接吻 10 秒；也可以改成拥抱或跳过。",
+      "双方同意后，给对方做 30 秒肩背按摩。",
+      "亲吻对方的手指或手背 10 秒。",
+      "依次亲吻对方的额头、鼻尖、脸颊和嘴唇。",
+      "穿一件双方都喜欢的服饰；也可以换成普通服饰或跳过。",
+      "后退两格；可选择穿搭小游戏或换题。",
+      "双方自愿时，选择一个亲密部位并用亲吻探索 20 秒。",
+      "先询问偏好，再轻柔挑逗对方觉得舒服的部位 15 秒。",
+      "双方同意后，亲吻锁骨附近 30 秒。",
+      "分享一个双方都愿意尝试的亲密想法；也可以选择不回答。"
+    ],
+    extreme: [
+      "双方同意后，用亲吻探索事先约定的亲密区域 30 秒。",
+      "给对方做一次 30 秒按摩，由对方随时调整力度或喊停。",
+      "双方各选一件衣物交换穿着或脱下；不愿意可换题。",
+      "一起选择一个双方都喜欢的互动方式，进行 30 秒并随时可以停止。",
+      "指定一个双方都舒服的位置，给对方一个轻吻 20 秒。",
+      "闭上眼睛，由对方用温柔的亲吻探索双方事先约定的区域 30 秒。"
+    ]
+  };
+  for (const [category, tasks] of Object.entries(PHOTO_TASKS)) DEFAULT_TASKS[category].push(...tasks);
+
   const KING_PRIVILEGES = [
     "👑 绝对服从令：接下来 5 分钟内，败方必须无条件服从国王的任意亲密指令。",
     "👑 专属侍奉权：由国王指定姿势，败方用嘴为国王专注侍奉 2 分钟。",
@@ -1328,7 +1357,13 @@
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed.mild && parsed.hot && parsed.extreme) return parsed;
+        if (parsed.mild && parsed.hot && parsed.extreme) {
+          for (const [category, tasks] of Object.entries(PHOTO_TASKS)) {
+            if (!Array.isArray(parsed[category])) parsed[category] = [];
+            for (const task of tasks) if (!parsed[category].includes(task)) parsed[category].push(task);
+          }
+          return parsed;
+        }
       }
     } catch (e) {}
     return JSON.parse(JSON.stringify(DEFAULT_TASKS));
