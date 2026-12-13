@@ -1,0 +1,4 @@
+export const SPECIAL={5:{label:'前进 2 格',move:2,icon:'↗'},12:{label:'后退 2 格',move:-2,icon:'↙'},16:{label:'再掷一次',again:true,icon:'✦'},23:{label:'后退 2 格',move:-2,icon:'↙'},30:{label:'前进 2 格',move:2,icon:'↗'}};
+export function landing(position,roll,launch){if(launch&&position===0&&roll!==1&&roll!==6)return {pos:0,again:false,note:'还没起飞，下回合再试'};let pos=Math.min(35,position+roll);const sp=SPECIAL[pos];return {pos:Math.max(0,Math.min(35,pos+(sp?.move||0))),again:!!sp?.again,note:sp?.label||''};}
+export function available(bank,settings,hidden=[]){return bank.filter(q=>q.enabled&&q.level===settings.level&&!hidden.includes(q.id)&&q.tags.some(t=>settings.tags.includes(t)));}
+export function draw(pool,used){const fresh=pool.filter(q=>!used.includes(q.id));const items=fresh.length?fresh:pool;if(!items.length)return null;return {question:items[Math.floor(Math.random()*items.length)],used:fresh.length?used:[]};}
